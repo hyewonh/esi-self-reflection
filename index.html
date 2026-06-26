@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EIS Self-Reflection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+KR:wght@500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{ --paper:#F4F6F5; --ink:#22332F; --ink-soft:#46554F; --muted:#7C8A84;
+    --sage:#3E6B5E; --sage-light:#5E8B7E; --sage-wash:#E6EEEA; --line:#D7DEDB; --gold:#C8A26B; --radius:14px; --col:720px; }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Sans","Noto Sans KR","Noto Sans SC",system-ui,sans-serif; font-size:16.5px; line-height:1.62; padding-bottom:120px; }
+  html[lang="ko"] body{ font-family:"Noto Sans KR","Noto Sans","Noto Sans SC",sans-serif; }
+  html[lang="zh"] body{ font-family:"Noto Sans SC","Noto Sans","Noto Sans KR",sans-serif; }
+  .serif{ font-family:"Spectral","Noto Serif KR","Noto Serif SC",Georgia,serif; }
+  html[lang="ko"] .serif{ font-family:"Noto Serif KR","Spectral",serif; }
+  html[lang="zh"] .serif{ font-family:"Noto Serif SC","Spectral",serif; }
+  .dawn{ position:fixed; top:0; bottom:0; left:max(20px, calc(50vw - var(--col)/2 - 34px)); width:3px; background:var(--line); border-radius:3px; overflow:hidden; z-index:5; }
+  .dawn__fill{ position:absolute; top:0; left:0; right:0; height:0%; background:linear-gradient(180deg,#9FC3B4,var(--sage-light) 45%,var(--sage)); transition:height .8s cubic-bezier(.22,.61,.36,1); }
+  .wrap{ max-width:var(--col); margin:0 auto; padding:0 24px; }
+  .topbar{ position:sticky; top:0; z-index:20; background:rgba(244,246,245,.88); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .topbar__inner{ max-width:var(--col); margin:0 auto; padding:11px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+  .brandmark{ font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .langs{ display:flex; gap:4px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px; }
+  .langs button{ border:0; background:transparent; cursor:pointer; font:inherit; font-size:13px; font-weight:500; color:var(--ink-soft); padding:5px 13px; border-radius:999px; transition:background .2s,color .2s; }
+  .langs button[aria-pressed="true"]{ background:var(--sage); color:#fff; }
+  /* stepper */
+  .stepper{ display:flex; gap:8px; max-width:var(--col); margin:0 auto; padding:14px 24px 0; }
+  .stepper .seg{ flex:1; height:4px; border-radius:4px; background:var(--line); overflow:hidden; }
+  .stepper .seg b{ display:block; height:100%; width:0%; background:var(--sage); transition:width .4s ease; }
+  header.head{ padding:34px 0 22px; }
+  .eyebrow{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--sage); font-weight:600; margin-bottom:14px; }
+  h1{ font-size:clamp(26px,4.6vw,36px); line-height:1.15; font-weight:600; margin:0; }
+  .subtitle{ color:var(--ink-soft); font-size:15px; margin-top:10px; }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; margin:8px 0 14px; }
+  .lead{ font-size:16px; color:var(--ink-soft); margin:0; }
+  .field{ margin:16px 0; }
+  .field label{ display:block; font-size:12.5px; color:var(--muted); margin-bottom:6px; font-weight:500; }
+  .field input{ width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:10px; background:#fff; font:inherit; font-size:15px; }
+  .field input:focus{ outline:2px solid var(--sage-light); outline-offset:1px; border-color:transparent; }
+  .consent{ display:flex; gap:11px; align-items:flex-start; margin-top:6px; cursor:pointer; }
+  .consent input{ margin-top:4px; width:18px; height:18px; accent-color:var(--sage); }
+  .consent span{ font-size:14.5px; color:var(--ink-soft); }
+  .hint{ font-size:12.5px; color:var(--muted); margin-top:14px; }
+  .q{ padding:24px 0; border-top:1px solid var(--line); }
+  .q__num{ font-family:"Spectral",serif; font-style:italic; font-size:17px; color:var(--sage); font-weight:500; margin-bottom:6px; display:block; }
+  .q__text{ font-size:17px; line-height:1.5; margin:0 0 16px; font-weight:500; }
+  /* vertical options */
+  .opts{ display:flex; flex-direction:column; gap:8px; }
+  .opt{ display:flex; align-items:flex-start; gap:13px; border:1px solid var(--line); border-radius:11px; padding:12px 15px; cursor:pointer; background:#fff; transition:border-color .18s,background .18s; }
+  .opt:hover{ border-color:var(--sage-light); }
+  .opt input{ position:absolute; opacity:0; width:0; height:0; }
+  .opt__mark{ flex:0 0 auto; width:22px; height:22px; border-radius:50%; border:1.5px solid var(--line); margin-top:1px; position:relative; }
+  .opt__num{ flex:0 0 auto; font-family:"Spectral",serif; font-size:14px; color:var(--muted); width:14px; text-align:center; margin-top:1px; }
+  .opt__label{ font-size:14.5px; color:var(--ink-soft); }
+  .opt:has(input:checked){ border-color:var(--sage); background:var(--sage-wash); }
+  .opt:has(input:checked) .opt__mark{ border-color:var(--sage); }
+  .opt:has(input:checked) .opt__mark::after{ content:""; position:absolute; inset:4px; border-radius:50%; background:var(--sage); }
+  .opt:has(input:checked) .opt__num{ color:var(--sage); }
+  .opt:has(input:checked) .opt__label{ color:var(--ink); }
+  /* horizontal scale */
+  .scale{ display:flex; align-items:center; gap:8px; }
+  .scale__end{ flex:0 0 auto; font-size:12px; color:var(--muted); width:74px; line-height:1.3; }
+  .scale__end.r{ text-align:right; }
+  .pts{ flex:1 1 auto; display:flex; justify-content:space-between; gap:4px; }
+  .pt{ flex:1 1 0; display:flex; justify-content:center; cursor:pointer; }
+  .pt input{ position:absolute; opacity:0; width:0; height:0; }
+  .pt__dot{ width:32px; height:32px; border-radius:50%; border:1.5px solid var(--line); background:#fff; display:flex; align-items:center; justify-content:center; transition:border-color .15s,background .15s; }
+  .pt__n{ font-family:"Spectral",serif; font-size:13px; color:var(--muted); }
+  .pt:hover .pt__dot{ border-color:var(--sage-light); }
+  .pt input:checked + .pt__dot{ background:var(--sage); border-color:var(--sage); }
+  .pt input:checked + .pt__dot .pt__n{ color:#fff; }
+  /* bottom bar */
+  .bar{ position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(255,255,255,.94); backdrop-filter:blur(10px); border-top:1px solid var(--line); }
+  .bar__inner{ max-width:var(--col); margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .prog{ font-size:13px; color:var(--muted); }
+  .bar__btns{ display:flex; gap:8px; }
+  .btn{ border:1px solid var(--sage); background:var(--sage); color:#fff; font:inherit; font-size:15px; font-weight:500; padding:10px 22px; border-radius:10px; cursor:pointer; transition:background .18s,opacity .18s; }
+  .btn:hover{ background:#345C50; } .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .btn--ghost{ background:#fff; color:var(--ink-soft); border-color:var(--line); }
+  .btn--ghost:hover{ background:#fff; border-color:var(--sage-light); }
+  footer{ padding:26px 0; } .disclaimer{ font-size:13px; color:var(--muted); line-height:1.6; border-left:3px solid var(--gold); padding:4px 0 4px 16px; margin:0; }
+  .step{ display:none; } .step.active{ display:block; }
+  .done{ position:fixed; inset:0; background:var(--paper); z-index:50; display:none; align-items:center; justify-content:center; padding:24px; }
+  .done.show{ display:flex; } .done__card{ max-width:480px; text-align:center; }
+  .done__mark{ width:68px; height:68px; border-radius:50%; background:var(--sage-wash); color:var(--sage); display:flex; align-items:center; justify-content:center; margin:0 auto 22px; font-size:32px; }
+  .done h2{ font-size:27px; margin:0 0 12px; font-weight:600; } .done p{ color:var(--ink-soft); font-size:16px; margin:0; }
+  @media (max-width:560px){ .scale__end{ width:50px; font-size:11px; } .pt__dot{ width:28px; height:28px; } }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="dawn" aria-hidden="true"><div class="dawn__fill" id="dawnFill"></div></div>
+
+<div class="topbar">
+  <div class="topbar__inner">
+    <div class="brandmark" data-i="brand">Elim International School</div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="ko" aria-pressed="false">한국어</button>
+      <button data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+  <div class="stepper" id="stepper" style="display:none;">
+    <div class="seg"><b id="seg0"></b></div><div class="seg"><b id="seg1"></b></div>
+    <div class="seg"><b id="seg2"></b></div><div class="seg"><b id="seg3"></b></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- step 0: intro -->
+  <section class="step active" data-step="0">
+    <header class="head">
+      <div class="eyebrow" data-i="eyebrow">Pre-Internship Reflection</div>
+      <h1 class="serif" data-i="title">Self-Reflection</h1>
+      <div class="subtitle" data-i="subtitle">Four short parts · about 18 minutes · private</div>
+    </header>
+    <section class="card">
+      <p class="lead" data-i="intro"></p>
+      <div class="field"><label data-i="idLabel">Participant code / name</label><input type="text" id="pid" autocomplete="off" /></div>
+      <label class="consent"><input type="checkbox" id="consent" /><span data-i="consent"></span></label>
+      <p class="hint" data-i="autohint"></p>
+    </section>
+  </section>
+
+  <!-- steps 1-4 injected here -->
+  <div id="setsHost"></div>
+
+  <footer><p class="disclaimer" data-i="disclaimer"></p></footer>
+</main>
+
+<div class="bar"><div class="bar__inner">
+  <div class="prog"><span id="prog"></span></div>
+  <div class="bar__btns">
+    <button class="btn btn--ghost" id="backBtn" data-i="backBtn" style="display:none;">Back</button>
+    <button class="btn" id="nextBtn" data-i="beginBtn" disabled>Begin</button>
+  </div>
+</div></div>
+
+<div class="done" id="done"><div class="done__card">
+  <div class="done__mark">✓</div>
+  <h2 data-i="doneTitle">All done — thank you</h2>
+  <p data-i="doneBody">Your reflection was submitted successfully. You may close this page.</p>
+</div></div>
+
+<script>
+/* =====================================================================
+ * STEP — paste the CONFIG block printed by setupAllSetsSink() here,
+ * replacing the placeholder below. (q must have 66 entries in order:
+ * Set1 x14, Set2 x30, Set3 x10, Set4 x12)
+ * ===================================================================== */
+const CONFIG = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSdsNPP5RNvPAoCTPUZOJoV3Nd_ThFIqgxyjNte2yWFvkm5goA/formResponse",
+  entry: {
+    pid:     "entry.521754726",
+    consent: "entry.1765017199",
+    lang:    "entry.1279183134",
+    q: [
+      "entry.1613944319", "entry.993989932", "entry.227549603", "entry.2126930966", "entry.1092399099", "entry.1409139042", "entry.1730673799",
+      "entry.1358246704", "entry.1384904329", "entry.1576067860", "entry.1986367732", "entry.390702747", "entry.828676682", "entry.772579318",
+      "entry.1805233538", "entry.941296914", "entry.1513380354", "entry.2035552260", "entry.321675083", "entry.1644310116", "entry.1190499005",
+      "entry.1005477794", "entry.2011603361", "entry.1504137080", "entry.396620204", "entry.1826391862", "entry.476116498", "entry.667576192",
+      "entry.1430746694", "entry.28353102", "entry.1910664502", "entry.1694757904", "entry.560676530", "entry.884568225", "entry.528612233",
+      "entry.1506885733", "entry.1250898260", "entry.1015721270", "entry.970078995", "entry.784658830", "entry.269088508", "entry.22685980",
+      "entry.267804475", "entry.639971175", "entry.793420479", "entry.103443650", "entry.1323798404", "entry.178711017", "entry.1180157201",
+      "entry.96082767", "entry.1512394011", "entry.943181716", "entry.1694817351", "entry.363680530", "entry.1880431885", "entry.738458263",
+      "entry.951355064", "entry.1801217837", "entry.1356227210", "entry.266401044", "entry.23576828", "entry.1333979089", "entry.526336290",
+      "entry.134022495", "entry.1604234285", "entry.791638660"
+    ]
+  }
+};
+/* ===================================================================== */
+
+/* ---------- option label sets ---------- */
+const FREQ5 = { en:["Never","Rarely","Sometimes","Often","Almost always"], ko:["전혀 없다","드물게","가끔","자주","거의 항상"], zh:["从不","很少","有时","经常","几乎总是"] };
+const FREQ4 = { en:["Not at all","Several days","More than half the days","Nearly every day"], ko:["전혀 없음","며칠 동안","절반 이상","거의 매일"], zh:["完全没有","有几天","一半以上的日子","几乎每天"] };
+const AGREE_ENDS = { en:["Strongly disagree","Strongly agree"], ko:["전혀 그렇지 않다","매우 그렇다"], zh:["非常不同意","非常同意"] };
+
+/* ---------- UI strings ---------- */
+const UI = {
+  en:{ brand:"Elim International School", eyebrow:"Pre-Internship Reflection", title:"Self-Reflection",
+    subtitle:"Four short parts · about 18 minutes · private",
+    intro:"This is a private self-reflection for your internship. It has four short parts. There are no right or wrong answers, and your responses are seen only by the program coordinator.",
+    idLabel:"Participant code / name", consent:"I understand this is a private reflection for my internship and I agree to take part.",
+    autohint:"When you finish a part, it moves to the next one automatically.",
+    disclaimer:"This is a self-reflection, not a diagnosis. If anything here feels heavy, talking with a mentor or counselor is a caring next step.",
+    beginBtn:"Begin", backBtn:"Back", submitBtn:"Submit",
+    doneTitle:"All done — thank you", doneBody:"Your reflection was submitted successfully. You may close this page.",
+    part:(n)=>"Part "+n+" of 4", prog:(a,t)=>a+" / "+t },
+  ko:{ brand:"엘림 인터내셔널 스쿨", eyebrow:"인턴십 사전 자기 성찰", title:"자기 성찰",
+    subtitle:"네 개의 짧은 부분 · 약 18분 · 비공개",
+    intro:"본 설문은 인턴십을 위한 비공개 자기 성찰이며, 네 개의 짧은 부분으로 구성됩니다. 정답이나 오답은 없으며, 응답은 프로그램 담당자만 열람합니다.",
+    idLabel:"참가자 코드 / 이름", consent:"본 설문이 인턴십을 위한 비공개 성찰임을 이해했으며 참여에 동의합니다.",
+    autohint:"한 부분을 모두 응답하면 자동으로 다음 부분으로 넘어갑니다.",
+    disclaimer:"본 설문은 자기 성찰이며 진단이 아닙니다. 여기서 떠오른 마음이 무겁게 느껴진다면 멘토나 상담자와 이야기를 나누는 것이 따뜻한 다음 걸음이 됩니다.",
+    beginBtn:"시작하기", backBtn:"이전", submitBtn:"제출하기",
+    doneTitle:"모두 완료 — 감사합니다", doneBody:"응답이 정상적으로 제출되었습니다. 이 페이지를 닫으셔도 됩니다.",
+    part:(n)=>n+"부 / 전체 4부", prog:(a,t)=>a+" / "+t },
+  zh:{ brand:"埃林国际学校", eyebrow:"实习前自我省察", title:"自我省察",
+    subtitle:"四个简短部分 · 约 18 分钟 · 保密",
+    intro:"这是为您的实习而设的私密自我省察，分为四个简短部分。没有对错之分，您的回答仅由项目负责人查看。",
+    idLabel:"参与者编号／姓名", consent:"我理解这是为我的实习而设的私密省察，并同意参与。",
+    autohint:"完成一个部分后，会自动进入下一个部分。",
+    disclaimer:"本设问用于自我省察，并非诊断。若此处浮现的感受让您觉得沉重，与导师或辅导员交流将是温暖的下一步。",
+    beginBtn:"开始", backBtn:"上一步", submitBtn:"提交",
+    doneTitle:"全部完成 — 谢谢您", doneBody:"您的回答已成功提交。您可以关闭此页面。",
+    part:(n)=>"第 "+n+" 部分 / 共 4 部分", prog:(a,t)=>a+" / "+t }
+};
+
+/* ---------- the four sets ---------- */
+const SET1 = [
+  {en:"A sudden wave of intense fear or anxiety comes over me even when there is no real danger.", ko:"특별한 위험이 없는데도 갑자기 강한 두려움이나 불안이 밀려올 때가 있다.", zh:"即使没有真正的危险，我也会突然涌起强烈的恐惧或焦虑。"},
+  {en:"When I feel nervous or anxious, my heart races or pounds.", ko:"긴장하거나 불안할 때 심장이 빠르게 뛰거나 두근거린다.", zh:"当我紧张或焦虑时，心跳会加速或剧烈跳动。"},
+  {en:"When I'm anxious, I feel short of breath or a tightness in my chest.", ko:"불안할 때 숨이 막히거나 가슴이 답답해진다.", zh:"焦虑时，我会感到喘不过气或胸口发紧。"},
+  {en:"When I get anxious, I feel dizzy, or my hands shake and I break into a cold sweat.", ko:"마음이 불안해지면 어지럽거나, 손이 떨리고 식은땀이 난다.", zh:"焦虑起来时，我会头晕，或手发抖、冒冷汗。"},
+  {en:"When I'm anxious, I fear that I might lose control or 'go to pieces.'", ko:"불안할 때 내가 통제력을 잃거나 무너져 버릴 것 같은 두려움이 든다.", zh:"焦虑时，我害怕自己会失去控制或『崩溃』。"},
+  {en:"I feel anxious that something terrible is about to happen, without a clear reason.", ko:"뚜렷한 이유 없이 무언가 끔찍한 일이 일어날 것 같은 불안이 든다.", zh:"我会无缘无故地担心有可怕的事即将发生。"},
+  {en:"When I'm very anxious, things around me feel unreal, or I feel detached from myself.", ko:"불안이 심할 때 주변이 비현실적으로 느껴지거나 나 자신과 분리된 느낌이 든다.", zh:"非常焦虑时，我会觉得周围不真实，或感到与自己脱离。"},
+  {en:"I worry too much, even about small things, and find it hard to settle my mind.", ko:"사소한 일에도 지나치게 걱정하며 마음을 가라앉히기가 어렵다.", zh:"我会为小事过度担忧，难以让心平静下来。"},
+  {en:"I worry in advance that those anxious feelings will come over me again.", ko:"또다시 그런 불안한 느낌이 찾아올까 봐 미리 걱정된다.", zh:"我会提前担心那种焦虑的感觉会再次袭来。"},
+  {en:"In small or closed-in spaces, I become anxious and want to get out.", ko:"좁거나 막힌 공간에 있으면 불안해져서 빠져나가고 싶어진다.", zh:"在狭小或封闭的空间里，我会焦虑，想要离开。"},
+  {en:"I become anxious in crowded places, or I avoid them.", ko:"사람이 많은 곳에 가면 불안해지거나 그런 곳을 피하게 된다.", zh:"在人多的地方我会焦虑，或会回避这类场所。"},
+  {en:"I get anxious in situations that are hard to leave (waiting in line, public transport, etc.).", ko:"빠져나오기 어려운 상황(줄 서기, 대중교통 등)에서 불안해진다.", zh:"在难以离开的情境（排队、乘坐公共交通等）中，我会感到焦虑。"},
+  {en:"Because of these anxious feelings, I have avoided places or activities I actually wanted.", ko:"이런 불안한 느낌 때문에 정작 가고 싶었던 곳이나 하고 싶었던 일을 피한 적이 있다.", zh:"因为这些焦虑的感受，我曾回避真正想去的地方或想做的事。"},
+  {en:"This anxiety has gotten in the way of my daily life (study, work, or relationships).", ko:"이런 불안이 일상생활(공부·일·관계)에 지장을 준 적이 있다.", zh:"这种焦虑曾妨碍我的日常生活（学习、工作或人际关系）。"}
+];
+const SET2 = [
+  {en:"I often act on the spur of the moment without thinking it through.", ko:"나는 충분히 생각하지 않고 순간적으로 행동하는 경우가 많다.", zh:"我常常没有充分思考就一时冲动地行动。"},
+  {en:"When I want something, I find it hard to wait for it.", ko:"무언가를 원하면 그것을 기다리는 것이 어렵다.", zh:"当我想要某样东西时，我很难等待。"},
+  {en:"I sometimes say or do things in the heat of the moment that I later regret.", ko:"순간의 감정에 휩쓸려 나중에 후회할 말이나 행동을 할 때가 있다.", zh:"我有时会在一时冲动下说出或做出日后后悔的事。"},
+  {en:"I usually think carefully before I make an important decision.", ko:"나는 중요한 결정을 내리기 전에 신중하게 생각하는 편이다.", zh:"在做重要决定之前，我通常会仔细思考。"},
+  {en:"I find it difficult to stay with tasks that require patience.", ko:"인내가 필요한 일을 끝까지 해내는 것이 어렵다.", zh:"我很难坚持完成需要耐心的任务。"},
+  {en:"I tend to act on how I feel in the moment rather than make a plan.", ko:"나는 계획을 세우기보다 그때그때 기분대로 움직이는 편이다.", zh:"比起做计划，我更倾向于凭当下的感觉行事。"},
+  {en:"It matters to me to make my own decisions, even when others disagree.", ko:"다른 사람이 반대하더라도 스스로 결정을 내리는 것이 나에게 중요하다.", zh:"即使他人不同意，自己做决定对我来说也很重要。"},
+  {en:"I tend to follow my own convictions rather than simply go along with the group.", ko:"나는 단순히 무리를 따르기보다 나 자신의 신념을 따르는 편이다.", zh:"我倾向于遵循自己的信念，而不是单纯随大流。"},
+  {en:"I find it hard to accept direction when I don't agree with it.", ko:"동의가 되지 않는 지시는 받아들이기 어렵다.", zh:"对于我不认同的指示，我很难接受。"},
+  {en:"I believe I should decide for myself how to live my own life.", ko:"내 삶의 방식은 내가 스스로 정해야 한다고 생각한다.", zh:"我认为自己的人生该由自己决定如何生活。"},
+  {en:"I'm comfortable following the guidance of mentors and leaders.", ko:"나는 멘토와 리더의 지도를 따르는 것이 편안하다.", zh:"我能自在地遵循导师与领袖的引导。"},
+  {en:"When making decisions, I tend to go along with what others want.", ko:"결정을 내릴 때 나는 다른 사람의 뜻에 맞추는 편이다.", zh:"做决定时，我倾向于迁就他人的意愿。"},
+  {en:"I would rather solve my problems myself than ask others for help.", ko:"나는 문제를 다른 사람에게 도움을 청하기보다 스스로 해결하는 편을 택한다.", zh:"比起向他人求助，我更愿意自己解决问题。"},
+  {en:"I feel uneasy when I have to depend on other people.", ko:"다른 사람에게 의존해야 할 때 마음이 불편하다.", zh:"当我不得不依赖他人时，我会感到不自在。"},
+  {en:"I'm comfortable asking for help when I need it.", ko:"나는 도움이 필요할 때 도움을 청하는 것이 편안하다.", zh:"在需要帮助时，我能自在地开口求助。"},
+  {en:"I prefer to work on my own rather than as part of a team.", ko:"나는 팀으로 일하기보다 혼자 일하는 것을 선호한다.", zh:"比起团队合作，我更喜欢独自工作。"},
+  {en:"I try to handle things by my own effort as much as possible.", ko:"내 일은 가능한 한 내 힘으로 해결하려 한다.", zh:"我会尽量靠自己的力量去处理事情。"},
+  {en:"I enjoy cooperating and working closely with others.", ko:"나는 다른 사람과 협력하며 함께 일하는 것이 즐겁다.", zh:"我喜欢与他人协作、紧密配合地工作。"},
+  {en:"On the whole, I am satisfied with who I am.", ko:"전반적으로 나는 지금의 나 자신에게 만족한다.", zh:"总体而言，我对现在的自己感到满意。"},
+  {en:"At times I feel that I am not good enough.", ko:"때때로 나는 내가 충분하지 않다고 느낀다.", zh:"有时我觉得自己不够好。"},
+  {en:"I feel I have a number of good qualities.", ko:"나는 나에게 여러 좋은 점이 있다고 느낀다.", zh:"我觉得自己有不少优点。"},
+  {en:"Sometimes I feel useless or of little worth.", ko:"때때로 나는 내가 쓸모없거나 가치 없다고 느낀다.", zh:"有时我觉得自己没用或没有价值。"},
+  {en:"I can value myself even when I make mistakes.", ko:"나는 실수를 하더라도 나 자신을 소중히 여길 수 있다.", zh:"即使犯错，我也能珍视自己。"},
+  {en:"I find it hard to feel good about myself.", ko:"나는 나 자신에 대해 좋게 느끼기가 어렵다.", zh:"我很难对自己有好的感觉。"},
+  {en:"I have a clear sense of who I am.", ko:"나는 내가 누구인지에 대한 분명한 감각이 있다.", zh:"我清楚地知道自己是谁。"},
+  {en:"My sense of who I am often feels uncertain or changing.", ko:"내가 누구인지에 대한 느낌이 자주 불확실하거나 흔들린다.", zh:"我对自己是谁的感觉常常不确定或不断变化。"},
+  {en:"I know what matters most to me in life.", ko:"나는 내 삶에서 무엇이 가장 중요한지 안다.", zh:"我知道生命中对我最重要的是什么。"},
+  {en:"I have a clear sense of direction and purpose.", ko:"나는 방향과 목적에 대한 분명한 감각이 있다.", zh:"我对人生的方向与目标有清晰的感受。"},
+  {en:"I sometimes feel unsure of what I really believe or value.", ko:"나는 내가 진정으로 무엇을 믿고 가치 있게 여기는지 확신이 없을 때가 있다.", zh:"有时我不确定自己真正相信或看重的是什么。"},
+  {en:"I often feel like a different person depending on who I'm with.", ko:"나는 누구와 함께 있느냐에 따라 다른 사람이 되는 것처럼 느낄 때가 많다.", zh:"我常觉得自己会因身边的人不同而变成另一个人。"}
+];
+const SET3 = [
+  {en:"Felt down, depressed, or sad.", ko:"기분이 가라앉거나 우울하거나 슬펐다.", zh:"感到情绪低落、沮丧或悲伤。"},
+  {en:"Had little interest or pleasure in things I usually enjoy.", ko:"평소 즐기던 일에 흥미나 즐거움을 거의 느끼지 못했다.", zh:"对平时喜欢的事几乎提不起兴趣或乐趣。"},
+  {en:"Found myself crying or close to tears more easily.", ko:"평소보다 쉽게 눈물이 나거나 울컥했다.", zh:"比平时更容易流泪或想哭。"},
+  {en:"Had trouble sleeping, or slept much more than usual.", ko:"잠들기 어렵거나, 혹은 평소보다 너무 많이 잤다.", zh:"睡眠困难，或比平时睡得多得多。"},
+  {en:"Felt tired or low on energy.", ko:"피곤하고 기운이 없었다.", zh:"感到疲惫或精力不足。"},
+  {en:"Had a poor appetite, or ate much more than usual.", ko:"입맛이 없었거나, 혹은 평소보다 훨씬 많이 먹었다.", zh:"食欲不振，或比平时吃得多得多。"},
+  {en:"Had trouble concentrating or making decisions.", ko:"집중하거나 결정을 내리기가 어려웠다.", zh:"难以集中注意力或做决定。"},
+  {en:"Felt like a failure, or that I had let myself or others down.", ko:"내가 실패자처럼 느껴지거나, 나 자신이나 다른 사람을 실망시켰다고 느꼈다.", zh:"觉得自己很失败，或让自己或他人失望。"},
+  {en:"Felt restless, or slowed down in how I moved or spoke.", ko:"안절부절못했거나, 말이나 행동이 평소보다 느려졌다.", zh:"坐立不安，或说话、行动比平时变慢。"},
+  {en:"Wanted to be alone and pulled away from people.", ko:"혼자 있고 싶어 사람들과 거리를 두게 되었다.", zh:"想要独处，并疏远了他人。"}
+];
+const SET4 = [
+  {en:"I worry that people I'm close to won't care about me as much as I care about them.", ko:"가까운 사람들이 내가 그들을 생각하는 만큼 나를 생각해 주지 않을까 봐 걱정된다.", zh:"我担心亲近的人不像我在乎他们那样在乎我。"},
+  {en:"I prefer not to let others see how I really feel inside.", ko:"나는 속마음을 다른 사람에게 잘 드러내지 않는 편이다.", zh:"我倾向于不让别人看到我内心真实的感受。"},
+  {en:"I often need reassurance that the people close to me truly value me.", ko:"가까운 사람들이 나를 진심으로 소중히 여긴다는 확인을 자주 필요로 한다.", zh:"我常常需要确认：亲近的人是否真正珍视我。"},
+  {en:"I feel comfortable sharing my private thoughts and feelings with people close to me.", ko:"나는 가까운 사람과 나의 개인적인 생각과 감정을 나누는 것이 편안하다.", zh:"与亲近的人分享我私密的想法和感受，让我感到自在。"},
+  {en:"I'm afraid I will lose the closeness of people who matter to me.", ko:"나에게 소중한 사람들과의 친밀함을 잃게 될까 봐 두렵다.", zh:"我害怕失去与重要的人之间的亲密。"},
+  {en:"I find it hard to let myself depend on people close to me.", ko:"가까운 사람에게 의지하는 것을 스스로 허락하기가 어렵다.", zh:"我很难让自己去依靠亲近的人。"},
+  {en:"When someone close to me is distant for a while, I worry that our bond is weakening.", ko:"가까운 사람이 한동안 멀어진 것 같으면, 우리 관계가 약해지는 것은 아닐까 걱정된다.", zh:"当亲近的人疏远一段时间，我会担心我们的关系在变淡。"},
+  {en:"It feels natural to rely on people close to me when I need help.", ko:"도움이 필요할 때 가까운 사람에게 기대는 것이 자연스럽다.", zh:"在需要帮助时依靠亲近的人，对我来说很自然。"},
+  {en:"I sometimes feel that others don't want to be as close to me as I would like.", ko:"때때로 나는 다른 사람들이 내가 원하는 만큼 나와 가까워지고 싶어 하지 않는다고 느낀다.", zh:"有时我觉得别人并不想像我希望的那样与我亲近。"},
+  {en:"I feel uneasy when someone wants to get emotionally very close to me.", ko:"누군가 나와 정서적으로 매우 가까워지려 하면 불편하다.", zh:"当有人想与我在情感上非常亲近时，我会感到不自在。"},
+  {en:"I feel anxious or upset when people close to me are not there when I need them.", ko:"내가 필요로 할 때 가까운 사람이 곁에 없으면 불안하거나 속상하다.", zh:"当我需要时亲近的人不在身边，我会感到不安或难过。"},
+  {en:"Turning to people close to me in difficult times brings me comfort.", ko:"힘든 시기에 가까운 사람에게 의지하면 위로가 된다.", zh:"在困难时刻向亲近的人求助会让我感到安慰。"}
+];
+
+const SETS = [
+  { items:SET1, scale:"freq5" },
+  { items:SET2, scale:"agree5" },
+  { items:SET3, scale:"freq4" },
+  { items:SET4, scale:"agree5" }
+];
+
+let lang = "en";
+let step = 0; // 0 = intro, 1..4 = sets
+const answers = SETS.map(s => new Array(s.items.length).fill(null));
+const advanced = {1:false,2:false,3:false};
+const $ = (s)=>document.querySelector(s);
+
+/* build the 4 set steps */
+function buildSets(){
+  const host = $("#setsHost");
+  host.innerHTML = "";
+  SETS.forEach((set, si)=>{
+    const sec = document.createElement("section");
+    sec.className = "step"; sec.dataset.step = (si+1);
+    const head = document.createElement("header"); head.className="head";
+    head.innerHTML = '<div class="eyebrow" data-part></div><h1 class="serif" data-title></h1><div class="subtitle" data-intro></div>';
+    sec.append(head);
+    const wrap = document.createElement("div"); wrap.dataset.qs="";
+    set.items.forEach((item, qi)=>{
+      const q = document.createElement("section"); q.className="q";
+      const num = document.createElement("span"); num.className="q__num serif"; num.textContent=("0"+(qi+1)).slice(-2);
+      const text = document.createElement("p"); text.className="q__text"; text.dataset.q=si+"-"+qi;
+      q.append(num, text);
+      if (set.scale === "agree5"){
+        const scale=document.createElement("div"); scale.className="scale";
+        const lo=document.createElement("div"); lo.className="scale__end"; lo.dataset.end=si+"-lo";
+        const pts=document.createElement("div"); pts.className="pts";
+        [1,2,3,4,5].forEach(v=>{
+          const lab=document.createElement("label"); lab.className="pt";
+          const input=document.createElement("input"); input.type="radio"; input.name="s"+si+"q"+qi; input.value=v;
+          input.addEventListener("change",()=>{ answers[si][qi]=v; onAnswer(si); });
+          const dot=document.createElement("span"); dot.className="pt__dot";
+          const n=document.createElement("span"); n.className="pt__n serif"; n.textContent=v;
+          dot.append(n); lab.append(input,dot); pts.append(lab);
+        });
+        const hi=document.createElement("div"); hi.className="scale__end r"; hi.dataset.end=si+"-hi";
+        scale.append(lo,pts,hi); q.append(scale);
+      } else {
+        const max = set.scale === "freq5" ? 5 : 4;
+        const opts=document.createElement("div"); opts.className="opts";
+        for(let v=0; v<max; v++){
+          const lab=document.createElement("label"); lab.className="opt";
+          const input=document.createElement("input"); input.type="radio"; input.name="s"+si+"q"+qi; input.value=v;
+          input.addEventListener("change",()=>{ answers[si][qi]=v; onAnswer(si); });
+          const mark=document.createElement("span"); mark.className="opt__mark";
+          const onum=document.createElement("span"); onum.className="opt__num serif"; onum.textContent=v;
+          const olab=document.createElement("span"); olab.className="opt__label"; olab.dataset.opt=si+"-"+qi+"-"+v;
+          lab.append(input,mark,onum,olab); opts.append(lab);
+        }
+        q.append(opts);
+      }
+      wrap.append(q);
+    });
+    sec.append(wrap); host.append(sec);
+  });
+}
+
+const SET_TITLES = {
+  en:["Part 1","Part 2","Part 3","Part 4"], ko:["1부","2부","3부","4부"], zh:["第一部分","第二部分","第三部分","第四部分"]
+};
+const SET_INTROS = {
+  en:["Over the past month, how often have you experienced each of the following? These are about anxiety from stress or worry, not physical illness.",
+      "Rate how true each statement is for you in general.",
+      "Over the past two weeks, how often did each of these bother you? If it feels heavy, it's okay to pause.",
+      "These statements are about how you feel in close relationships (friends, family, mentors, community)."],
+  ko:["지난 한 달 동안 다음을 얼마나 자주 경험했는지 표시해 주세요. 신체 질병이 아니라 스트레스·걱정에서 비롯되는 불안에 관한 것입니다.",
+      "각 문장이 평소 자신에게 얼마나 해당하는지 평가해 주세요.",
+      "지난 2주 동안 다음이 얼마나 자주 당신을 힘들게 했는지 표시해 주세요. 마음이 무거우면 잠시 쉬었다 이어가도 괜찮습니다.",
+      "다음 문장들은 가까운 관계(친구·가족·멘토·공동체) 안에서 느끼는 방식에 관한 것입니다."],
+  zh:["在过去一个月里，您多久会经历以下情况？这些关于由压力或担忧引起的焦虑，而非身体疾病。",
+      "请评估每句话在多大程度上符合您一般的情况。",
+      "在过去两周里，以下情况让您困扰的频率如何？若感到沉重，可以稍作休息。",
+      "以下陈述关于您在亲近关系（朋友、家人、导师、群体）中的感受。"]
+};
+
+function applyLang(){
+  document.documentElement.setAttribute("lang", lang);
+  const t = UI[lang];
+  document.querySelectorAll("[data-i]").forEach(el=>{ const k=el.dataset.i; if(typeof t[k]==="string") el.textContent=t[k]; });
+  // set steps text
+  SETS.forEach((set, si)=>{
+    const sec = $('.step[data-step="'+(si+1)+'"]');
+    sec.querySelector("[data-part]").textContent = UI[lang].part(si+1);
+    sec.querySelector("[data-title]").textContent = SET_TITLES[lang][si];
+    sec.querySelector("[data-intro]").textContent = SET_INTROS[lang][si];
+    set.items.forEach((item, qi)=>{
+      sec.querySelector('[data-q="'+si+"-"+qi+'"]').textContent = item[lang];
+    });
+    if (set.scale === "agree5"){
+      sec.querySelectorAll('[data-end="'+si+'-lo"]').forEach(e=>e.textContent=AGREE_ENDS[lang][0]);
+      sec.querySelectorAll('[data-end="'+si+'-hi"]').forEach(e=>e.textContent=AGREE_ENDS[lang][1]);
+    } else {
+      const labels = set.scale === "freq5" ? FREQ5[lang] : FREQ4[lang];
+      const max = labels.length;
+      set.items.forEach((item, qi)=>{ for(let v=0; v<max; v++){ const el=sec.querySelector('[data-opt="'+si+"-"+qi+"-"+v+'"]'); if(el) el.textContent = v+" — "+labels[v]; } });
+    }
+  });
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===lang?"true":"false"));
+  refresh();
+}
+
+function totalAnswered(){ return answers.reduce((s,a)=> s + a.filter(x=>x!==null).length, 0); }
+function totalItems(){ return SETS.reduce((s,set)=> s+set.items.length, 0); }
+function setAnswered(si){ return answers[si].filter(x=>x!==null).length; }
+function setComplete(si){ return setAnswered(si)===SETS[si].items.length; }
+
+function goToStep(n){
+  step = n;
+  document.querySelectorAll(".step").forEach(s=> s.classList.toggle("active", Number(s.dataset.step)===n));
+  $("#stepper").style.display = n>=1 ? "flex" : "none";
+  for(let i=0;i<4;i++) $("#seg"+i).style.width = (n-1>i ? 100 : (n-1===i ? 0 : 0)) + "%";
+  refresh();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function onAnswer(si){
+  refresh();
+  // auto-advance for parts 1-3 when complete
+  if (si+1 === step && step>=1 && step<=3 && setComplete(si) && !advanced[step]){
+    advanced[step] = true;
+    setTimeout(()=>{ if(step===si+1) goToStep(step+1); }, 550);
+  }
+}
+
+function refresh(){
+  // dawn = overall progress
+  $("#dawnFill").style.height = (totalAnswered()/totalItems()*100) + "%";
+  const back = $("#backBtn"), next = $("#nextBtn"), prog = $("#prog");
+  if (step===0){
+    back.style.display="none";
+    next.textContent = UI[lang].beginBtn;
+    next.disabled = !($("#consent").checked && $("#pid").value.trim()!=="");
+    prog.textContent = "";
+  } else {
+    const si = step-1;
+    // stepper fill: completed parts full, current part by its progress
+    for(let i=0;i<4;i++){
+      let w = i<si ? 100 : (i===si ? Math.round(setAnswered(si)/SETS[si].items.length*100) : 0);
+      $("#seg"+i).style.width = w + "%";
+    }
+    back.style.display = "inline-block";
+    prog.textContent = UI[lang].part(step) + " · " + UI[lang].prog(setAnswered(si), SETS[si].items.length);
+    if (step===4){
+      next.textContent = UI[lang].submitBtn;
+      next.disabled = !setComplete(si);
+    } else {
+      next.textContent = UI[lang].part(step+1);  // shows where it goes; auto-advances anyway
+      next.disabled = !setComplete(si);
+    }
+  }
+}
+
+function nextAction(){
+  if (step===0){ goToStep(1); return; }
+  if (step<4){ goToStep(step+1); return; }
+  submitAll();
+}
+
+function submitAll(){
+  const flat = [];
+  answers.forEach(a => a.forEach(v => flat.push(String(v))));
+  const fd = new FormData();
+  fd.append(CONFIG.entry.pid, $("#pid").value.trim());
+  fd.append(CONFIG.entry.consent, "AGREE");
+  if (CONFIG.entry.lang && !/PASTE/.test(CONFIG.entry.lang)) fd.append(CONFIG.entry.lang, lang);
+  flat.forEach((v,i)=> fd.append(CONFIG.entry.q[i], v));
+  $("#nextBtn").disabled = true;
+  fetch(CONFIG.action, { method:"POST", mode:"no-cors", body:fd })
+    .finally(()=>{ $("#done").classList.add("show"); window.scrollTo(0,0); });
+}
+
+document.querySelectorAll(".langs button").forEach(b=> b.addEventListener("click",()=>{ lang=b.dataset.lang; applyLang(); }));
+$("#nextBtn").addEventListener("click", nextAction);
+$("#backBtn").addEventListener("click", ()=>{ if(step>0) goToStep(step-1); });
+$("#consent").addEventListener("change", refresh);
+$("#pid").addEventListener("input", refresh);
+
+buildSets();
+applyLang();
+goToStep(0);
+</script>
+</body>
+</html>
